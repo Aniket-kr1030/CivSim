@@ -531,11 +531,15 @@ class Simulation:
         self.world.regenerate_resources()
         self.agents = [a for a in self.agents if a.energy > E_MIN and a.alive]
         
+        # 8. Compute tribes (group agents by genetic similarity)
+        self.compute_tribes()
+        
         # Telemetry collection
         if self.step_counter % 10 == 0:
             self.population_history.append(len(self.agents))
             avg_e = sum(a.energy for a in self.agents) / len(self.agents) if self.agents else 0
             self.avg_energy_history.append(avg_e)
+            self.tribe_count_history.append(len(self.tribes))
             
             # Compute mutation variance (as proxy for diversity)
             if self.agents:
